@@ -28,6 +28,7 @@ ol[role='list'] {
 
 /* Set core body defaults */
 body {
+  font-family: 'Inter', system-ui, sans-serif;
   min-height: 100vh;
   line-height: 1.5;
 }
@@ -73,4 +74,54 @@ textarea:not([rows]) {
 :target {
   scroll-margin-block: 5ex;
 }
+
+/* Default styles for fonts */
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: left;
+  color: #000;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: left;
+  color: #000;
+}
+
+h4 {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: left;
+  color: #000;
+}
+
+p {
+  font-weight: 300;
+  font-size: 16px;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: left;
+  color: #000;
+}
+
+button {
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #FF7959;
+}
+
 
