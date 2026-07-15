@@ -1,0 +1,5 @@
+.container-links {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+}
