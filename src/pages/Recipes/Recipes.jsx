@@ -25,28 +25,33 @@ const Recipes = () => {
   })
 
   return (
-    <div style={{ padding: "20px" }}>
-      <Header />
-      <Search searchText={searchText} setSearchText={setSearchText} />
-      <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
+    <>
+      <Header
+        title="Recipes"
+        redirectTo="/"
+      />
+      <div className="recipes-page">
+        <Search searchText={searchText} setSearchText={setSearchText} />
+        <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      <div className="recipes-grid">
-        {filteredRecipes.map((recipe) => (
-          <RecipeCard
-            key={recipe.id}
-            id={recipe.id}
-            title={recipe.title}
-            description={recipe.description}
-            people={recipe.people}
-            time={recipe.time}
-            calories={recipe.calories}
-            image={recipe.image}
-          />
-        ))}
+        <div className="recipes-grid">
+          {filteredRecipes.map((recipe) => (
+            <RecipeCard
+              key={recipe.id}
+              id={recipe.id}
+              title={recipe.title}
+              description={recipe.description}
+              people={recipe.people}
+              time={recipe.time}
+              calories={recipe.calories}
+              image={recipe.image}
+            />
+          ))}
+        </div>
       </div>
 
       <Link to="/create" className="add-button">+</Link>
-    </div>
+    </>
   )
 }
 

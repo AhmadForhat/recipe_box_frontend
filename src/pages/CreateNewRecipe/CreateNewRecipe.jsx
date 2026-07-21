@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import Headers from "../../components/Header/Header";
+
 import "./CreateNewRecipe.css";
 
 const CreateNewRecipe = () => {
@@ -14,14 +16,14 @@ const CreateNewRecipe = () => {
 
   const handleSubmit = async () => {
     const newRecipe = {
-      id: Date.now(),                         
+      id: Date.now(),
       title,
       people: Number(people),
       time,
       calories: Number(calories),
       mealType,
       description,
-      steps: [description],                   
+      steps: [description],
       image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400",
     };
 
@@ -33,7 +35,7 @@ const CreateNewRecipe = () => {
       });
 
       if (response.ok) {
-        navigate("/");                         
+        navigate("/");
       } else {
         alert("Failed to create recipe");
       }
@@ -44,10 +46,11 @@ const CreateNewRecipe = () => {
 
   return (
     <div className="create-page">
-      <div className="create-header">
-        <button className="create-back" onClick={() => navigate("/")}>←</button>
-        <h1 className="create-title">Create recipe</h1>
-      </div>
+      <Headers
+        title="Create recipe"
+        redirectTo="/"
+        hasAvatar={false}
+      />
 
       <div className="create-form">
         <div className="form-field">

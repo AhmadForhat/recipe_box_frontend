@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router";
+import Headers from "../../components/Header/Header";
 import "./Recipe.css";
 
 const Recipe = () => {
@@ -35,12 +36,12 @@ const Recipe = () => {
   };
 
   return (
-    <div className="recipe-page">
-      <div className="recipe-detail-header">
-        <Link to="/" className="recipe-back">←</Link>
-        <h1 className="recipe-detail-title">{recipe.title}</h1>
-      </div>
-
+    <>
+      <Headers
+        title={recipe.title}
+        redirectTo="/"
+        hasAvatar={false}
+      />
       <div className="recipe-heart-row">
         <button className="recipe-heart">♥</button>
       </div>
@@ -80,7 +81,7 @@ const Recipe = () => {
           <button className="recipe-arrow" onClick={goNext}>›</button>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

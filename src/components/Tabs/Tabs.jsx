@@ -8,7 +8,7 @@ function Tabs({ activeTab, setActiveTab }) {
       {items.map((item) => (
         <button
           key={item}
-          className={item === activeTab ? "tab tab-active" : "tab"}
+          className={`tab ${item === activeTab ? "tab-active" : ""}`}
           onClick={() => setActiveTab(item)}
         >
           {item}
