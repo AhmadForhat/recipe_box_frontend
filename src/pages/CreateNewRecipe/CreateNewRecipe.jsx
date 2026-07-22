@@ -13,6 +13,39 @@ const CreateNewRecipe = () => {
   const [calories, setCalories] = useState("");
   const [mealType, setMealType] = useState("");
   const [description, setDescription] = useState("");
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  // Make sure that most of images pass in the pass validation that we have in the backend, so we can compress the image before sending it to the backend. This will help us to reduce the size of the image and make the upload faster.
+  // 1. Decode, downscale and re-encode that is basically what we are doing here.
+  const compressImage = (file, maxWidth = 1024, quality = 0.7) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  const handleImageChange = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const compressedImagePromise = await compressImage(file);
+    setSelectedImage(compressedImagePromise);
+  };
 
   const handleSubmit = async () => {
     const newRecipe = {
@@ -24,7 +57,7 @@ const CreateNewRecipe = () => {
       mealType,
       description,
       steps: [description],
-      image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400",
+      image: selectedImage,
     };
 
     try {
@@ -81,6 +114,11 @@ const CreateNewRecipe = () => {
         <div className="form-field">
           <label>📝 Description</label>
           <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe your recipe"></textarea>
+        </div>
+
+        <div className="form-field">
+          <label>📷 Upload Image</label>
+          <input type="file" accept="image/*" onChange={handleImageChange} />
         </div>
 
         <button className="create-submit" onClick={handleSubmit}>Create</button>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { Link } from "react-router"
 import RecipeCard from "../../components/RecipeCard/RecipeCard"
 import Search from "../../components/Search/Search"
@@ -9,12 +9,35 @@ const Recipes = () => {
   const [recipes, setRecipes] = useState([])
   const [activeTab, setActiveTab] = useState("Breakfast")
   const [searchText, setSearchText] = useState("")
+  const [isLoading, setLoading] = useState(true)
+  const [isEmpty, setEmpty] = useState(false)
+  const [error, setError] = useState(null)
+
+  const fetchRecipes = useCallback(async () => {
+    setLoading(true)
+    setError(false)
+    setEmpty(false)
+    try {
+      const response = await fetch("http://localhost:3000/recipes")
+      if (!response.ok) {
+        throw new Error("Failed to fetch recipes")
+      }
+      const data = await response.json()
+      if (data.length > 0) {
+        setRecipes(data)
+      } else {
+        setEmpty(true)
+      }
+    } catch (error) {
+      console.error("Error fetching recipes:", error)
+      setError(true)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
-    fetch("http://localhost:3000/recipes")
-      .then((response) => response.json())
-      .then((data) => setRecipes(data))
-      .catch((error) => console.log("Error fetching recipes:", error))
+    fetchRecipes()
   }, [])
 
   const filteredRecipes = recipes.filter((recipe) => {
@@ -38,7 +61,7 @@ const Recipes = () => {
           {filteredRecipes.map((recipe) => (
             <RecipeCard
               key={recipe.id}
-              id={recipe.id}
+              id={recipe._id}
               title={recipe.title}
               description={recipe.description}
               people={recipe.people}

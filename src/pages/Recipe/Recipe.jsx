@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link, useNavigate } from "react-router";
 import Headers from "../../components/Header/Header";
 import "./Recipe.css";
@@ -6,27 +6,40 @@ import "./Recipe.css";
 const Recipe = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [recipe, setRecipe] = useState(null);
+  const [recipe, setRecipe] = useState([]);
   const [currentStep, setCurrentStep] = useState(0);
+  const [isLoading, setLoading] = useState(true);
+  const [isEmpty, setEmpty] = useState(false);
+  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    fetch(`http://localhost:3000/recipes/${id}`)
-      .then((response) => response.json())
-      .then((data) => setRecipe(data))
-      .catch((error) => console.log("Error:", error));
+  const fetchRecipe = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+    setEmpty(false);
+    try {
+      const response = await fetch(`http://localhost:3000/recipes/${id}`);
+      if (!response.ok) {
+        throw new Error("Failed to fetch recipe");
+      }
+      const data = await response.json();
+      if (data) {
+        setRecipe(data);
+      } else {
+        setEmpty(true);
+      }
+    } catch (error) {
+      console.error("Error fetching recipe:", error);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
   }, [id]);
 
+  useEffect(() => {
+    fetchRecipe();
+  }, [fetchRecipe]);
 
-  if (!recipe) {
-    return (
-      <div className="recipe-page">
-        <Link to="/" className="recipe-back">←</Link>
-        <p>Loading...</p>
-      </div>
-    );
-  }
-
-  const steps = recipe.steps || [];
+  const steps = recipe?.steps || [];
 
   const goNext = () => {
     if (currentStep < steps.length - 1) setCurrentStep(currentStep + 1);
@@ -34,6 +47,30 @@ const Recipe = () => {
   const goPrev = () => {
     if (currentStep > 0) setCurrentStep(currentStep - 1);
   };
+
+  const getMessage = useCallback(() => {
+    if (isLoading) return "Loading...";
+    if (isEmpty) return "Recipe not found";
+    if (error) return "Error fetching recipe";
+  }, [isLoading, isEmpty, error]);
+
+  if(isLoading || isEmpty || error) {
+
+    const message = getMessage();
+
+    return (
+      <>
+        <Headers
+          title="..."
+          redirectTo="/"
+          hasAvatar={false}
+        />
+        <div className="loading">{message}</div>
+      </>
+    )
+  }
+
+
 
   return (
     <>
