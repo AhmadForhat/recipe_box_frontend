@@ -61,7 +61,7 @@ const CreateNewRecipe = () => {
     };
 
     try {
-      const response = await fetch("http://localhost:3000/recipes/new", {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/new`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newRecipe),

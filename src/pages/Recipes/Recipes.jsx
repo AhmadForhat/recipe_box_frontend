@@ -18,7 +18,7 @@ const Recipes = () => {
     setError(false)
     setEmpty(false)
     try {
-      const response = await fetch("http://localhost:3000/recipes")
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/recipes`)
       if (!response.ok) {
         throw new Error("Failed to fetch recipes")
       }
